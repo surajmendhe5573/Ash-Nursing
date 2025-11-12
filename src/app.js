@@ -9,6 +9,7 @@ import { responseFormatter } from './middlewares/default/responseFormater.js';
 import connectDB from './config/db.js';
 
 import contactFormRoute from './modules/contact_form/contact_form.routes.js';
+import admissionFormRoute from './modules/admission_form/admission_form.routes.js';
 
 import compression from 'compression';
 
@@ -30,6 +31,7 @@ app.get('/', (req, res) => {
 })
 
 app.use('/api/v1/contact-form', contactFormRoute);
+app.use('/api/v1/admission-form', admissionFormRoute);
 
 app.use(notFound);
 app.use(errorHandler);
