@@ -2,8 +2,8 @@ import mongoose from "mongoose";
 
 const admissionFormSchema = new mongoose.Schema({
   applicationDetails: {
-    fullName: { type: String },
-    dateOfBirth: { type: Date },
+    fullName: { type: String, required: true },
+    dateOfBirth: { type: Date, required: true },
     classApplyingFor: { type: String},
     sectionPreference: { type: String },
     residentialAddress: { type: String },
@@ -11,7 +11,7 @@ const admissionFormSchema = new mongoose.Schema({
     emailAddress: { type: String },
     aadharNumber: { type: String }, 
     nationalityAndReligion: { type: String },
-    gender: { type: String, enum: ["Male", "Female", "Other"], required: true },
+    gender: { type: String, enum: ["Male", "Female", "Other"] },
   },
 
   documentVerification: {
@@ -23,7 +23,6 @@ const admissionFormSchema = new mongoose.Schema({
   },
 
   status: {type: String, enum: ["Application Submitted", "Documents Verified", "Payment Completed"], default: "Application Submitted" },
-  createdAt: { type: Date, default: Date.now },
 }, { timestamps: true });
 
 
